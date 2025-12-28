@@ -1,0 +1,168 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg,rgba(26, 46, 40, 1) 0%, rgba(22, 62, 49, 1) 100%);
+    min-height: 100vh; /* o minimo que a tela vai ter, no caso vai ocupar a tela toda (100vh) */
+    padding: 40px 20px;
+    color: #fff;
+}
+
+.container {
+    max-width: 600px; /* largura maxima */
+    margin: 0 auto; /* centraliza */
+    
+}
+
+h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #dcfff4 0%, #00b77c 100%);
+    -webkit-background-clip: text; /* para o background ficar so no texto */
+    -webkit-text-fill-color: transparent; /* para o background ficar so no texto */
+    background-clip: text; /* para o background ficar so no texto, utiliza esses 3 códigos */
+}
+
+.subtitle {
+    text-align: center;
+    color: #888;
+    margin-bottom: 30px;
+}
+
+.load-btn {
+    display: block;
+    margin: 0 auto 40px;
+    padding: 14px 40px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(135deg, #2effbd 0%, #1d634d 100%);    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.load-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-3px);
+}
+
+.load-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.loading-text {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    color: #888;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+}
+
+.card {
+    background-color: #0c2b21;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    gap: 15px;
+    animation: fadeIn 1s ease;
+}
+
+.avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid #6ab79e;
+}
+
+.content {
+    flex: 1;
+}
+
+.content h3 {
+    color: #b0b0b0;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+.skeleton{
+    background: #0c3a2b;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+}
+
+.skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0; /* altera todas as direções de uma vez */
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.08) 50%, transparent 100%);
+    animation: shimmer 1s infinite;
+
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.skeleton-card{
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+}
+
+.skeleton-content{
+    flex: 1;
+}
+
+.skeleton-title{
+    height: 20px;
+    width: 60%;
+    margin-bottom: 12px;
+
+}
+
+.skeleton-text{
+    height: 14px;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.skeleton-text .short {
+    width: 70%;
+}
+
+
